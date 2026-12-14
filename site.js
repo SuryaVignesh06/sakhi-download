@@ -57,11 +57,26 @@ const description = document.querySelector('#step-description');
 const detail = document.querySelector('#step-detail');
 const symbol = document.querySelector('#step-symbol');
 const retry = document.querySelector('#repeat-download');
+const handoff = document.querySelector('#download-handoff');
 const back = document.querySelector('#previous-step');
 const next = document.querySelector('#next-step');
 const progress = [...guide.querySelectorAll('.step-progress span')];
 let steps = [];
 let currentStep = 0;
+const featureSlides = [
+  ['Talk and take action', 'Ask a question or open an app from the Island.', '#i-mic'],
+  ['Read your screen', 'Read text locally or ask a model about an image.', '#i-scan'],
+  ['Capture your ideas', 'Dictate with Wispr Flow and turn a transcript into notes.', '#i-clip'],
+];
+const slideButtons = [...guide.querySelectorAll('[data-feature-slide]')];
+
+function showFeatureSlide(index) {
+  const [heading, text, icon] = featureSlides[index];
+  document.querySelector('#slide-title').textContent = heading;
+  document.querySelector('#slide-description').textContent = text;
+  document.querySelector('#slide-icon').setAttribute('href', icon);
+  slideButtons.forEach((button, slide) => button.setAttribute('aria-pressed', String(slide === index)));
+}
 
 function renderStep() {
   const step = steps[currentStep];
@@ -70,7 +85,7 @@ function renderStep() {
   description.textContent = step.description;
   detail.textContent = step.detail ?? '';
   symbol.setAttribute('href', step.icon);
-  retry.hidden = currentStep !== 0;
+  handoff.hidden = currentStep !== 0;
   back.hidden = currentStep === 0;
   next.textContent = currentStep === steps.length - 1 ? 'Done' : 'Next';
   progress.forEach((segment, index) => segment.classList.toggle('is-current', index <= currentStep));
@@ -86,7 +101,6 @@ function openGuide(link) {
       platform: platform.label,
       title: 'Install Sakhi',
       description: platform.alternatives[format] ?? platform.install,
-      detail: 'Sakhi can answer questions, read screen text, and turn speech into notes from the Island.',
       icon: '#i-down',
     },
     {
@@ -105,6 +119,7 @@ function openGuide(link) {
     },
   ];
   currentStep = 0;
+  showFeatureSlide(0);
   guide.showModal();
   renderStep();
 }
@@ -129,4 +144,7 @@ if (typeof guide.showModal === 'function') {
     renderStep();
   });
   document.querySelector('#close-setup').addEventListener('click', () => guide.close());
+  for (const button of slideButtons) {
+    button.addEventListener('click', () => showFeatureSlide(Number(button.dataset.featureSlide)));
+  }
 }

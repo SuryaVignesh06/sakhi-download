@@ -6,7 +6,7 @@ A static GitHub Pages site for the [Sakhi Desktop v1.0 installers](https://githu
 
 Run `python -m http.server 4173` from the repository root and open `http://localhost:4173/`.
 
-The primary download button suggests an installer on desktop browsers. The platform cards have direct GitHub download links, including for browsers with JavaScript disabled. After a download click, the guide covers installation, launching the Island, and opting in to startup at sign-in. The guide cannot see download completion or change desktop settings.
+The primary download button suggests an installer on desktop browsers. The platform cards have direct GitHub download links, including for browsers with JavaScript disabled. After a download click, the guide shows a feature slideshow and covers installation, launching the Island, and opting in to startup at sign-in. The browser’s Downloads panel shows the file’s actual transfer progress. The guide cannot see download completion or change desktop settings.
 
 SF Pro Rounded is used when available as a system font. Inter Tight is bundled under the SIL Open Font License for the fallback. `assets/sakhi.png` is the Sakhi logo. The ImageGen wallpaper is saved at `assets/desktop-wallpaper.webp`.
 
