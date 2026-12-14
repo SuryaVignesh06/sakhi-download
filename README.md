@@ -1,6 +1,6 @@
 # Sakhi download site
 
-A static GitHub Pages site for the [Sakhi Desktop v1.0 installers](https://github.com/SuryaVignesh06/Sakhi-Island/releases/tag/v1.0).
+A static GitHub Pages site for the [Sakhi Desktop v1.0.1 installers](https://github.com/SuryaVignesh06/Sakhi-Island/releases/tag/v1.0.1).
 
 ## Preview locally
 
