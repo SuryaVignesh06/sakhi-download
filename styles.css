@@ -156,6 +156,7 @@ h1, h2, h3, p { margin: 0; }
 .slide-selector button::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #d4c9e3; }
 .slide-selector button[aria-pressed="true"]::before { background: #7451bc; }
 .download-package { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 14px; align-items: center; padding: 12px; border: 1px solid #ede7f5; border-radius: 14px; background: #faf7fe; }
+#download-features[hidden] + .download-package { margin-top: 14px; }
 .download-package-copy { min-width: 0; font-size: 13px; overflow-wrap: anywhere; }
 .step-content #download-status { margin-top: 3px; font-size: 12px; }
 .download-transfer { grid-column: 1 / -1; }

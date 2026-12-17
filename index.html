@@ -151,7 +151,7 @@
       <h2 id="step-title" tabindex="-1"></h2>
       <p id="step-description"></p>
       <p id="step-detail" class="step-detail"></p>
-      <div id="download-handoff" hidden>
+      <div id="download-features" hidden>
         <div class="feature-slide" aria-labelledby="slide-title">
           <span class="feature-slide-icon"><svg class="icon" aria-hidden="true"><use id="slide-icon" href="#i-mic"/></svg></span>
           <div class="slide-copy" aria-live="polite"><strong id="slide-title"></strong><p id="slide-description"></p></div>
@@ -161,16 +161,16 @@
           <button type="button" data-feature-slide="1" aria-label="Screen reading" aria-pressed="false"></button>
           <button type="button" data-feature-slide="2" aria-label="Dictation and notes" aria-pressed="false"></button>
         </div>
-        <div class="download-package">
-          <div class="download-package-copy">
-            <strong id="download-filename"></strong>
-            <p id="download-status" role="status">Ready to download</p>
-          </div>
-          <a id="start-download" class="button button-dark button-small" href="#download">Start download</a>
-          <div id="download-transfer" class="download-transfer" hidden>
-            <progress class="download-meter" aria-label="Download handed to your browser"></progress>
-            <p class="download-meter-caption">Check your browser’s Downloads for progress and completion.</p>
-          </div>
+      </div>
+      <div class="download-package">
+        <div class="download-package-copy">
+          <strong id="download-filename"></strong>
+          <p id="download-status" role="status">Ready to download</p>
+        </div>
+        <a id="start-download" class="button button-dark button-small" href="#download">Start download</a>
+        <div id="download-transfer" class="download-transfer" hidden>
+          <progress class="download-meter" aria-label="Download handed to your browser"></progress>
+          <p class="download-meter-caption">Check your browser’s Downloads for progress and completion.</p>
         </div>
       </div>
     </div>

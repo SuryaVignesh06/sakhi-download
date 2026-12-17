@@ -60,7 +60,7 @@ const download = document.querySelector('#start-download');
 const filename = document.querySelector('#download-filename');
 const downloadStatus = document.querySelector('#download-status');
 const transfer = document.querySelector('#download-transfer');
-const handoff = document.querySelector('#download-handoff');
+const features = document.querySelector('#download-features');
 const back = document.querySelector('#previous-step');
 const next = document.querySelector('#next-step');
 const progress = [...guide.querySelectorAll('.step-progress span')];
@@ -89,7 +89,7 @@ function renderStep() {
   description.textContent = step.description;
   detail.textContent = step.detail ?? '';
   symbol.setAttribute('href', step.icon);
-  handoff.hidden = currentStep !== 0;
+  features.hidden = currentStep !== 0;
   back.hidden = currentStep === 0;
   next.textContent = currentStep === steps.length - 1 ? 'Done' : 'Next';
   next.disabled = currentStep === 0 && !downloadRequested;
