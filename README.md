@@ -8,6 +8,8 @@ Run `python -m http.server 4173` from the repository root and open `http://local
 
 The primary download button suggests an installer on desktop browsers. The platform cards have direct GitHub download links for browsers with JavaScript disabled. With JavaScript enabled, the setup guide opens before the transfer. Start download hands the selected file to the browser. The guide keeps the selected package and transfer status visible through the installation and startup steps. The browser’s Downloads panel shows the actual byte progress and completion.
 
+Windows package links use `data-unsigned` to show the SmartScreen notice before download. Remove the attribute from an installer link after verifying its trusted publisher signature.
+
 SF Pro Rounded is used when available as a system font. Inter Tight is bundled under the SIL Open Font License for the fallback. `assets/sakhi.png` is the Sakhi logo. The ImageGen wallpaper is saved at `assets/desktop-wallpaper.webp`.
 
 <details>

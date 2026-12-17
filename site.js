@@ -44,6 +44,7 @@ if (detected) {
   const preferredLink = document.querySelector(`.download-action[data-download="${detected}"]`);
   heroDownload.href = preferredLink.href;
   heroDownload.dataset.download = detected;
+  heroDownload.toggleAttribute('data-unsigned', preferredLink.hasAttribute('data-unsigned'));
   heroDownload.querySelector('span').textContent = platformGuides[detected].button;
   preferredLink.closest('.download-card').classList.add('is-recommended');
 } else {
@@ -111,6 +112,7 @@ function openGuide(link) {
       platform: platform.label,
       title: 'Download Sakhi',
       description: platform.alternatives[format] ?? platform.install,
+      detail: link.hasAttribute('data-unsigned') ? 'This package is unsigned. Microsoft Defender SmartScreen may warn or block it.' : '',
       icon: '#i-down',
     },
     {
