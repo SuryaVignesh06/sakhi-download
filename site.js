@@ -56,13 +56,17 @@ const title = document.querySelector('#step-title');
 const description = document.querySelector('#step-description');
 const detail = document.querySelector('#step-detail');
 const symbol = document.querySelector('#step-symbol');
-const retry = document.querySelector('#repeat-download');
+const download = document.querySelector('#start-download');
+const filename = document.querySelector('#download-filename');
+const downloadStatus = document.querySelector('#download-status');
+const transfer = document.querySelector('#download-transfer');
 const handoff = document.querySelector('#download-handoff');
 const back = document.querySelector('#previous-step');
 const next = document.querySelector('#next-step');
 const progress = [...guide.querySelectorAll('.step-progress span')];
 let steps = [];
 let currentStep = 0;
+let downloadRequested = false;
 const featureSlides = [
   ['Talk and take action', 'Ask a question or open an app from the Island.', '#i-mic'],
   ['Read your screen', 'Read text locally or ask a model about an image.', '#i-scan'],
@@ -88,6 +92,7 @@ function renderStep() {
   handoff.hidden = currentStep !== 0;
   back.hidden = currentStep === 0;
   next.textContent = currentStep === steps.length - 1 ? 'Done' : 'Next';
+  next.disabled = currentStep === 0 && !downloadRequested;
   progress.forEach((segment, index) => segment.classList.toggle('is-current', index <= currentStep));
   title.focus();
 }
@@ -95,11 +100,16 @@ function renderStep() {
 function openGuide(link) {
   const platform = platformGuides[link.dataset.download];
   const format = link.dataset.format;
-  retry.href = link.href;
+  download.href = link.href;
+  filename.textContent = decodeURIComponent(new URL(link.href).pathname.split('/').at(-1));
+  downloadRequested = false;
+  download.textContent = 'Start download';
+  downloadStatus.textContent = 'Ready to download';
+  transfer.hidden = true;
   steps = [
     {
       platform: platform.label,
-      title: 'Install Sakhi',
+      title: 'Download Sakhi',
       description: platform.alternatives[format] ?? platform.install,
       icon: '#i-down',
     },
@@ -127,10 +137,18 @@ function openGuide(link) {
 if (typeof guide.showModal === 'function') {
   for (const link of document.querySelectorAll('[data-download]')) {
     link.addEventListener('click', event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.defaultPrevented) return;
+      event.preventDefault();
       openGuide(link);
     });
   }
+  download.addEventListener('click', () => {
+    downloadRequested = true;
+    download.textContent = 'Download again';
+    downloadStatus.textContent = 'Download requested';
+    transfer.hidden = false;
+    next.disabled = false;
+  });
   back.addEventListener('click', () => {
     currentStep -= 1;
     renderStep();

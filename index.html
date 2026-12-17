@@ -161,9 +161,17 @@
           <button type="button" data-feature-slide="1" aria-label="Screen reading" aria-pressed="false"></button>
           <button type="button" data-feature-slide="2" aria-label="Dictation and notes" aria-pressed="false"></button>
         </div>
-        <div class="download-handoff-line"><span>Download requested</span><a id="repeat-download" class="alternate" href="#download">Download again</a></div>
-        <progress class="download-meter" aria-label="Download progress is shown in your browser’s Downloads"></progress>
-        <p class="download-meter-caption">Check your browser’s Downloads for transfer progress.</p>
+        <div class="download-package">
+          <div class="download-package-copy">
+            <strong id="download-filename"></strong>
+            <p id="download-status" role="status">Ready to download</p>
+          </div>
+          <a id="start-download" class="button button-dark button-small" href="#download">Start download</a>
+          <div id="download-transfer" class="download-transfer" hidden>
+            <progress class="download-meter" aria-label="Download handed to your browser"></progress>
+            <p class="download-meter-caption">Check your browser’s Downloads for progress and completion.</p>
+          </div>
+        </div>
       </div>
     </div>
     <div class="dialog-actions"><button class="button button-quiet" type="button" id="previous-step">Back</button><button class="button button-dark" type="button" id="next-step">Next</button></div>
