@@ -1,6 +1,6 @@
 # Sakhi download site
 
-A static GitHub Pages site for [Sakhi Desktop 1.0.1 stable](https://github.com/SuryaVignesh06/Sakhi-Island/releases/tag/v1.0.1) and the [1.0.2 automation preview](https://github.com/SuryaVignesh06/Sakhi-Island/releases/tag/v1.0.2-beta.1).
+A static GitHub Pages site for [Sakhi Desktop 1.0.1 stable](https://github.com/SuryaVignesh06/Sakhi-Island/releases/tag/v1.0.1), [Windows 1.0.3 Beta 1](https://github.com/SuryaVignesh06/Sakhi-Island/releases/tag/v1.0.3-beta.1), and the [macOS and Linux 1.0.2 beta](https://github.com/SuryaVignesh06/Sakhi-Island/releases/tag/v1.0.2-beta.1).
 
 ## Preview locally
 
